@@ -1,0 +1,122 @@
+PASS RM5000_typical_RM200 floor (product default)
+PASS RM5000_typical_RM200 unconstrained
+PASS RM5000_typical_RM200 spread
+PASS RM5000_typical_RM200 largest_first(stable)
+PASS RM5000_subsidised_RM50 floor (product default)
+PASS RM5000_subsidised_RM50 unconstrained
+PASS RM5000_subsidised_RM50 spread
+PASS RM5000_subsidised_RM50 largest_first(stable)
+PASS RM1000_typical_RM200 floor (product default)
+PASS RM1000_typical_RM200 unconstrained
+PASS RM1000_typical_RM200 spread
+PASS RM1000_typical_RM200 largest_first(stable)
+PASS RM5000_typical_RM200_maintenance_reserved floor (product default)
+PASS RM5000_typical_RM200_maintenance_reserved unconstrained
+PASS RM5000_typical_RM200_maintenance_reserved spread
+PASS RM5000_typical_RM200_maintenance_reserved largest_first(stable)
+PASS RM5000_subsidised_RM50_maintenance_reserved floor (product default)
+PASS RM5000_subsidised_RM50_maintenance_reserved unconstrained
+PASS RM5000_subsidised_RM50_maintenance_reserved spread
+PASS RM5000_subsidised_RM50_maintenance_reserved largest_first(stable)
+PASS RM10000_typical_RM200 floor (product default)
+PASS RM10000_typical_RM200 unconstrained
+PASS RM10000_typical_RM200 spread
+PASS RM10000_typical_RM200 largest_first(stable)
+PASS floor cost RM500/200 maint=false
+PASS floor cost RM1000/200 maint=false
+PASS floor cost RM1000/200 maint=true
+PASS floor cost RM2000/200 maint=false
+PASS floor cost RM5000/200 maint=false
+PASS floor cost RM5000/200 maint=true
+PASS floor cost RM5000/50 maint=false
+PASS floor cost RM5000/50 maint=true
+PASS floor cost RM10000/200 maint=false
+PASS floor cost RM10000/200 maint=true
+PASS floor cost RM10000/50 maint=true
+PASS floor cost RM20000/200 maint=false
+PASS floor cost RM20000/200 maint=true
+PASS floor cost RM20000/50 maint=false
+PASS floor share one_off 0.000
+PASS floor share one_off 0.200
+PASS floor share one_off 0.250
+PASS floor share one_off 0.333
+PASS floor share maintenance_reserved 0.000
+PASS floor share maintenance_reserved 0.200
+PASS floor share maintenance_reserved 0.250
+PASS floor share maintenance_reserved 0.333
+PASS sensitivity central floor
+PASS sensitivity central unconstrained
+PASS sensitivity central spread
+PASS sensitivity low_fertility_1.0_litters floor
+PASS sensitivity low_fertility_1.0_litters unconstrained
+PASS sensitivity low_fertility_1.0_litters spread
+PASS sensitivity high_fertility_2.0_litters floor
+PASS sensitivity high_fertility_2.0_litters unconstrained
+PASS sensitivity high_fertility_2.0_litters spread
+PASS sensitivity kitten_survival_0.15 floor
+PASS sensitivity kitten_survival_0.15 unconstrained
+PASS sensitivity kitten_survival_0.15 spread
+PASS sensitivity kitten_survival_0.35 floor
+PASS sensitivity kitten_survival_0.35 unconstrained
+PASS sensitivity kitten_survival_0.35 spread
+PASS sensitivity adult_mortality_0.25 floor
+PASS sensitivity adult_mortality_0.25 unconstrained
+PASS sensitivity adult_mortality_0.25 spread
+PASS sensitivity trapping_extra_RM0_v1_costs floor
+PASS sensitivity trapping_extra_RM0_v1_costs unconstrained
+PASS sensitivity trapping_extra_RM0_v1_costs spread
+PASS sensitivity trapping_extra_RM100 floor
+PASS sensitivity trapping_extra_RM100 unconstrained
+PASS sensitivity trapping_extra_RM100 spread
+PASS sensitivity trapping_extra_RM400 floor
+PASS sensitivity trapping_extra_RM400 unconstrained
+PASS sensitivity trapping_extra_RM400 spread
+PASS sensitivity ceiling_0.80 floor
+PASS sensitivity ceiling_0.80 unconstrained
+PASS sensitivity ceiling_0.80 spread
+PASS sensitivity ceiling_1.00_no_ceiling floor
+PASS sensitivity ceiling_1.00_no_ceiling unconstrained
+PASS sensitivity ceiling_1.00_no_ceiling spread
+PASS rebound without
+PASS rebound plus maintenance
+PASS objective surviving_kittens
+PASS objective births
+PASS objective end_population
+PASS default objective is surviving kittens
+PASS hotspot colonies
+PASS floor inactive RM500/RM200 (quarter buys no whole spay)
+PASS floor inactive RM1000/RM200 with maintenance
+PASS floor active RM1000/RM200 one-off
+PASS floor off = unconstrained
+PASS ceiling colony B max spays
+PASS unit cost 50/75/90% RM200 clinic
+PASS fertility interval RM5000 (surviving first)
+default alloc RM5000/RM200 v3 (surviving + floor): 0,0,0,5,0,0,0,0,0,0,0,2,0,0,0,8,6,0
+ALL 93 PARITY CHECKS PASS
+
+PASS primary KPI surviving kittens 54.9
+PASS initial RM5000 floor on: 21 spays, 4 colonies
+PASS optimised line: surviving first, births+end pop kept
+PASS spread + largest baselines shown
+PASS insight surviving headline
+PASS honest births secondary (spread ahead)
+PASS floor share + measured cost shown
+PASS floor group limit stated
+PASS alloc table marks hotspot
+PASS interval surviving first
+PASS maintenance need shown unreserved
+PASS floor off: 57.1, 3 colonies, hotspots RM0 called out
+PASS maintenance reserved: 54.5, budget split, floor share 21%
+PASS subsidised RM5000: 65 spays, greedy artefact not sold as free fairness
+PASS RM1000: 4 spays, floor active, cost 13.9%
+PASS RM500: floor inactive, nothing stranded
+PASS RM0: no crash, 0 spays
+PASS RM20000 solves, floor costs nothing here
+PASS colony detail hotspot + ceiling
+PASS judge edit re-solves
+PASS donation receipt surviving interval + hotspot share
+PASS verify button wired
+PASS verification text
+PASS small donation: floor inactive explained
+PASS too-small donation pools
+ALL UI FLOW CHECKS PASS

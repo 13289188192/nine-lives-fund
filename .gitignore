@@ -1,0 +1,35 @@
+# Competition raw data — NEVER commit. Entrants place their own copy here
+# locally for 04_competition_data.py; only aggregates may travel, and only
+# if the official rules permit (see README).
+data/competition/
+train.csv
+test.csv
+*Labels.csv
+train_images/
+test_images/
+
+# Downloaded public-domain raw file (regenerate with 01_fetch_data.py);
+# the committed monthly aggregate is data/austin_monthly.csv
+data/austin_cat_intakes.csv
+
+# Credentials and local config
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+kaggle.json
+
+# Python / notebook / OS
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store
+
+# Local build and check artefacts
+*.zip
+check/
+check2/

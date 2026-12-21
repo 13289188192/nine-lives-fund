@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine Lives Fund — fund the colony, not just the cat</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand">🐈 Nine Lives Fund</div>
+<nav><a href="#allocator">Allocator</a><a href="#donate">How money moves</a><a href="model.html">Model &amp; data</a></nav></header>
+<div class="demo">DEMO — all colonies, locations and payments on this page are SYNTHETIC. Not real field data.</div>
+<main>
+<h1>Adoption saves one cat.<br>Neutering saves a street.</h1>
+<p class="lede">Most fundraising asks you to sponsor one animal already in a shelter. Nine Lives Fund
+funds the source: whole free-roaming colonies, allocated by a population model so every ringgit
+averts the most <b>kittens that would have survived</b> — not the most births on paper, many of
+which would not have lived — with a protected share for abandonment hotspots the optimiser would
+otherwise skip, and released to clinics only against proof of neutering.</p>
+
+<h2 id="allocator">Try it: where should the money go?</h2>
+<div class="grid">
+<section class="card controls">
+<label for="budget"><b>Budget</b> <span id="budgetLabel" class="big"></span></label>
+<input id="budget" type="range" min="0" max="20000" step="250" value="5000">
+<div class="kpis">
+<div class="kpi"><b id="kSurv">–</b>surviving kittens averted / 3 years</div>
+<div class="kpi"><b id="kSpays">–</b>spays funded</div>
+<div class="kpi"><b id="kColonies">–</b>colonies funded</div>
+<div class="kpi"><b id="kPop">–</b>cats in 3 years (vs <span id="kPop0"></span> unfunded)</div>
+</div>
+<div class="row"><span><b>Clinic price per spay</b></span>
+<button id="cost200" aria-pressed="true">RM200 typical</button>
+<button id="cost50" class="ghost" aria-pressed="false">RM50 subsidised</button></div>
+<div class="row"><label><input id="maint" type="checkbox"> <b>Reserve immigration maintenance</b>
+(years 2–3 rounds, inside this budget)</label></div>
+<div class="row"><label><input id="floor" type="checkbox" checked> <b>Protect abandonment hotspots</b>
+(25% of the pool reserved — on by default)</label></div>
+<h3>Surviving kittens averted over 3 years <span class="muted">(primary metric; births and end population alongside)</span></h3>
+<p><b>Optimised:</b> <span id="optTxt"></span></p><div class="bar"><i id="optBar"></i></div>
+<p><b>Spread evenly:</b> <span id="sprTxt"></span></p><div class="bar grey"><i id="sprBar"></i></div>
+<p><b>Largest colony first:</b> <span id="lgTxt"></span></p><div class="bar grey"><i id="lgBar"></i></div>
+<p class="muted" id="interval"></p>
+</section>
+<section class="card mapcard">
+<svg id="map" viewBox="-7 -7 114 114" role="img" aria-label="Abstract demo map of synthetic cat colonies, labelled A to R"></svg>
+<p class="muted">Abstract grid, <b>synthetic demo colonies</b> (18 colonies, 520 cats), letters A–R
+as in the allocation table below. Circle = colony size, green = funded by your budget, orange ring =
+abandonment hotspot (≥3 newcomers/yr in this demo). Tap a colony to inspect — and edit it; the model
+re-solves live.</p>
+<div id="colony" class="muted">Select a colony…</div>
+</section></div>
+<section class="card" style="margin-top:18px">
+<p id="insight"></p>
+<p id="floorNote"></p>
+<p class="muted" id="costNote"></p>
+<div id="alloc"></div>
+<details><summary><b>Why the clinic price is not the all-in cost</b></summary>
+<p class="muted">Bernama (15 Apr 2026): SPCA Selangor subsidised RM50/cat vs typically ~RM200/cat.
+That is the <b>clinic</b> price, not the all-in cost: the model adds a <b>trapping extra</b> that rises
+steeply with coverage (the last trap-shy cats take repeat visits) — at RM200 clinic price a spay
+costs about RM225 at 50% female coverage, RM284 at 75%, RM346 at 90% — and one round can reach at
+most <b>90% of a colony's females</b>. Both are stated assumptions, not measured data, to be
+calibrated from rescuer logs; details on the <a href="model.html">model page</a>.</p></details>
+<details><summary><b>Why the hotspot floor is on by default</b></summary>
+<p class="muted">Measured on this demo, the unconstrained optimiser gives hotspot
+colonies <b>RM0 of a RM5,000 pool</b>: newcomers dilute coverage, so efficiency alone abandons the
+places abandonment is worst. The floor — 25% of the pool reserved for colonies with ≥3 newcomers/yr —
+is a stated policy choice, not a model discovery, its measured cost at your budget is shown above,
+and you can switch it off and compare. The ≥3/yr cut is calibrated to this synthetic demo only; a real
+programme must set it from registered colonies' measured inflow.</p></details>
+</section>
+
+<h2 id="donate">How the money moves (simulated)</h2>
+<div class="steps">
+<div class="step"><b class="n">1</b><br><b>Rescuer registers a colony</b><p class="muted">Blurred location, cat count, already-neutered count, photos. In this demo the colonies are synthetic.</p></div>
+<div class="step"><b class="n">2</b><br><b>Donors fund a pool</b><p class="muted">Individuals or local businesses sponsor vouchers. The allocator — not cuteness — decides where vouchers go.</p></div>
+<div class="step"><b class="n">3</b><br><b>Money sits in escrow</b><p class="muted">Funds are held, not handed over. Each voucher is tied to one colony and one cat.</p></div>
+<div class="step"><b class="n">4</b><br><b>Clinic proves, then gets paid</b><p class="muted">A partner vet uploads the neutering certificate, ear-tip photo and receipt. Only verified vouchers are released.</p></div>
+</div>
+<section class="card" style="margin-top:16px">
+<h3>Simulate a donation</h3>
+<div class="row"><label>Amount (RM) <input id="amt" type="number" min="50" step="50" value="1000"></label>
+<button id="pay">Simulate payment</button></div>
+<p class="muted">No real payment is taken. In production this would use a Malaysian payment rail
+(e.g. DuitNow/FPX — channel to be confirmed with a payment provider) with escrow release on verification.</p>
+<div id="receipt"></div>
+</section>
+
+<h2>Running cost: US$10 per 1,000 monthly active users</h2>
+<p>This is a static site. The population model and optimiser run entirely in your browser
+(no server, no GPU, no paid API), so the demo alone is near US$0 plus a domain. Production is
+budgeted honestly, not on free quota: <b>US$10 infrastructure per 1,000 monthly active users per
+month, mostly fixed</b> (US$5 Workers Paid minimum, US$1 domain, US$4 storage/backups/monitoring
+allowances). Proof-review labour and payment fees are counted separately, and the neutering itself
+is donor-funded programme cost, not overhead. Full cost model on the
+<a href="model.html">model &amp; data page</a>.</p>
+</main>
+<footer>Nine Lives Fund — Kaggle “AI Fur Good” demo. Synthetic demo data throughout.
+Methods, sources, assumptions and AI-assistance disclosure: <a href="model.html">model &amp; data</a>.</footer>
+<script src="model.js"></script><script src="app.js"></script></body></html>

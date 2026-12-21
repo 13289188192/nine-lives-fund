@@ -1,0 +1,6 @@
+# Scripts 01-04 and demo_colonies.py need numpy + pandas;
+# matplotlib is used only by nine-lives-fund.ipynb.
+# Tested on Python 3.12.3 with numpy 1.26.4, pandas 2.1.4, matplotlib 3.6.3.
+numpy
+pandas
+matplotlib

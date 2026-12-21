@@ -1,0 +1,19 @@
+colony_id,name,x,y,cats_total,intact_females,sterilised_females,carrying_capacity,immigrants_per_year,data_status
+DEMO-01,Demo colony A,90.0,56.0,41,17,2,62,2.7,SYNTHETIC DEMO - not real field data
+DEMO-02,Demo colony B,57.0,8.8,39,17,2,54,3.7,SYNTHETIC DEMO - not real field data
+DEMO-03,Demo colony C,19.1,91.1,26,9,3,30,0.0,SYNTHETIC DEMO - not real field data
+DEMO-04,Demo colony D,34.5,82.8,14,6,1,32,1.8,SYNTHETIC DEMO - not real field data
+DEMO-05,Demo colony E,37.4,63.6,41,17,4,58,2.6,SYNTHETIC DEMO - not real field data
+DEMO-06,Demo colony F,0.2,68.3,37,14,2,46,3.6,SYNTHETIC DEMO - not real field data
+DEMO-07,Demo colony G,55.9,77.9,30,10,3,47,3.7,SYNTHETIC DEMO - not real field data
+DEMO-08,Demo colony H,14.2,15.5,15,8,0,33,1.1,SYNTHETIC DEMO - not real field data
+DEMO-09,Demo colony I,73.1,93.7,33,16,2,49,0.6,SYNTHETIC DEMO - not real field data
+DEMO-10,Demo colony J,26.2,42.7,10,4,1,21,3.2,SYNTHETIC DEMO - not real field data
+DEMO-11,Demo colony K,24.8,23.6,10,5,0,14,3.2,SYNTHETIC DEMO - not real field data
+DEMO-12,Demo colony L,46.7,8.7,36,17,1,69,0.1,SYNTHETIC DEMO - not real field data
+DEMO-13,Demo colony M,68.2,44.1,9,3,1,18,2.2,SYNTHETIC DEMO - not real field data
+DEMO-14,Demo colony N,85.8,25.9,38,21,0,73,1.1,SYNTHETIC DEMO - not real field data
+DEMO-15,Demo colony O,76.4,89.2,37,20,1,59,0.7,SYNTHETIC DEMO - not real field data
+DEMO-16,Demo colony P,94.4,22.5,20,9,0,43,0.2,SYNTHETIC DEMO - not real field data
+DEMO-17,Demo colony Q,90.6,6.6,42,17,3,80,3.2,SYNTHETIC DEMO - not real field data
+DEMO-18,Demo colony R,19.0,60.5,42,18,1,54,3.3,SYNTHETIC DEMO - not real field data

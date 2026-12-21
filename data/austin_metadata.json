@@ -1,0 +1,58 @@
+{
+  "name": "Austin Animal Center Intakes (10/01/2013 to 05/05/2025)",
+  "id": "wter-evkm",
+  "licence": "Public Domain",
+  "licenseId": "PUBLIC_DOMAIN",
+  "description": "Animal Center Intakes from Oct, 1st 2013 to May, 5th 2025.\n\nIntakes represent the status of animals as they arrive at the Animal Center. All animals receive a unique Animal ID during intake. Annually over 90% of animals entering the center, are adopted, transferred to rescue or returned to their owners.",
+  "landing_page": "https://data.austintexas.gov/d/wter-evkm",
+  "columns": [
+    {
+      "field": "animal_id",
+      "name": "Animal ID"
+    },
+    {
+      "field": "name",
+      "name": "Name"
+    },
+    {
+      "field": "datetime",
+      "name": "DateTime"
+    },
+    {
+      "field": "datetime2",
+      "name": "MonthYear"
+    },
+    {
+      "field": "found_location",
+      "name": "Found Location"
+    },
+    {
+      "field": "intake_type",
+      "name": "Intake Type"
+    },
+    {
+      "field": "intake_condition",
+      "name": "Intake Condition"
+    },
+    {
+      "field": "animal_type",
+      "name": "Animal Type"
+    },
+    {
+      "field": "sex_upon_intake",
+      "name": "Sex upon Intake"
+    },
+    {
+      "field": "age_upon_intake",
+      "name": "Age upon Intake"
+    },
+    {
+      "field": "breed",
+      "name": "Breed"
+    },
+    {
+      "field": "color",
+      "name": "Color"
+    }
+  ]
+}

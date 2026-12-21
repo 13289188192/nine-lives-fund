@@ -1,0 +1,1239 @@
+{
+  "meta": {
+    "dataset": "PetFinder.my competition starter data (train+test), local copy; aggregates only, raw rows not redistributed",
+    "listings": 18965,
+    "train": 14993,
+    "test": 3972,
+    "adult_definition_months_ge": 6,
+    "rates": "listing-based unless labelled animals/quantity-weighted",
+    "generated_by": "04_competition_data.py",
+    "sample_bias": "Adoption-platform listings by self-selected rescuers over an unknown period, not a census of Malaysian stray cats. Cats that are never caught, never listed, or listed elsewhere are absent; friendly, young, urban, photographed cats are over-represented."
+  },
+  "encoding_checks": {
+    "breed1_type_matches_type_share": 0.9992,
+    "breed1_zero_listings": 5,
+    "gender3_mixed_always_quantity_gt1": true,
+    "health_values_present": [
+      1,
+      2,
+      3
+    ],
+    "health_0_na_present": false,
+    "age_months_max": 255,
+    "age_zero_listings": 217,
+    "age_over_240m_listings": 2,
+    "date_like_columns": [],
+    "columns": [
+      "Type",
+      "Name",
+      "Age",
+      "Breed1",
+      "Breed2",
+      "Gender",
+      "Color1",
+      "Color2",
+      "Color3",
+      "MaturitySize",
+      "FurLength",
+      "Vaccinated",
+      "Dewormed",
+      "Sterilized",
+      "Health",
+      "Quantity",
+      "Fee",
+      "State",
+      "RescuerID",
+      "VideoAmt",
+      "Description",
+      "PetID",
+      "PhotoAmt",
+      "AdoptionSpeed"
+    ],
+    "train_test_petid_overlap": 0,
+    "train_test_rescuer_overlap": 0,
+    "note": "Type coding corroborated by BreedLabels; Gender=3 only occurs on multi-animal listings, consistent with 'Mixed'. No date/listing-time field exists, so seasonality and listing flow cannot be measured. A few implausible ages exist; they do not move any share reported here."
+  },
+  "composition": {
+    "combined": {
+      "dogs": {
+        "listings": 10232,
+        "listing_share": 0.5395,
+        "animals_quantity": 15583,
+        "animal_share": 0.5199
+      },
+      "cats": {
+        "listings": 8733,
+        "listing_share": 0.4605,
+        "animals_quantity": 14391,
+        "animal_share": 0.4801
+      },
+      "listings_total": 18965,
+      "animals_total": 29974
+    },
+    "train": {
+      "dogs": {
+        "listings": 8132,
+        "listing_share": 0.5424,
+        "animals_quantity": 12416,
+        "animal_share": 0.5254
+      },
+      "cats": {
+        "listings": 6861,
+        "listing_share": 0.4576,
+        "animals_quantity": 11214,
+        "animal_share": 0.4746
+      },
+      "listings_total": 14993,
+      "animals_total": 23630
+    },
+    "test": {
+      "dogs": {
+        "listings": 2100,
+        "listing_share": 0.5287,
+        "animals_quantity": 3167,
+        "animal_share": 0.4992
+      },
+      "cats": {
+        "listings": 1872,
+        "listing_share": 0.4713,
+        "animals_quantity": 3177,
+        "animal_share": 0.5008
+      },
+      "listings_total": 3972,
+      "animals_total": 6344
+    }
+  },
+  "cat_age": {
+    "bins": [
+      {
+        "bin": "0-1m",
+        "listings": 1391,
+        "listing_share": 0.1593,
+        "animals": 2977,
+        "animal_share": 0.2069
+      },
+      {
+        "bin": "2-3m",
+        "listings": 3229,
+        "listing_share": 0.3697,
+        "animals": 5469,
+        "animal_share": 0.38
+      },
+      {
+        "bin": "4-5m",
+        "listings": 1238,
+        "listing_share": 0.1418,
+        "animals": 1770,
+        "animal_share": 0.123
+      },
+      {
+        "bin": "6-11m",
+        "listings": 1131,
+        "listing_share": 0.1295,
+        "animals": 1523,
+        "animal_share": 0.1058
+      },
+      {
+        "bin": "12-35m",
+        "listings": 1364,
+        "listing_share": 0.1562,
+        "animals": 2101,
+        "animal_share": 0.146
+      },
+      {
+        "bin": "36m+",
+        "listings": 380,
+        "listing_share": 0.0435,
+        "animals": 551,
+        "animal_share": 0.0383
+      }
+    ],
+    "median_age_months_listings": 3.0,
+    "kitten_lt6m": {
+      "listings": 5858,
+      "listing_share": 0.6708,
+      "animals": 10216,
+      "animal_share": 0.7099
+    },
+    "adult_ge6m": {
+      "listings": 2875,
+      "listing_share": 0.3292,
+      "animals": 4175
+    },
+    "adult_by_gender": {
+      "male": {
+        "listings": 1090,
+        "animals": 1216,
+        "median_age_months": 12.0
+      },
+      "female": {
+        "listings": 1493,
+        "animals": 1812,
+        "median_age_months": 12.0
+      },
+      "mixed_multi_animal": {
+        "listings": 292,
+        "animals": 1147,
+        "median_age_months": 12.0
+      }
+    },
+    "domestic_hair_breed1_share": 0.7615,
+    "health": {
+      "1": 0.9667,
+      "2": 0.0314,
+      "3": 0.0019
+    },
+    "note": "Mixed-gender adult listings are multi-animal bulk listings; the sex split inside them is unknown, so adult-female counts below are a floor."
+  },
+  "care_rates": {
+    "all_cats": {
+      "sterilized": {
+        "n_listings": 8733,
+        "yes": 1673,
+        "no": 6172,
+        "not_sure": 888,
+        "yes_share_all": 0.1916,
+        "no_share_all": 0.7067,
+        "not_sure_share": 0.1017,
+        "yes_share_known": 0.2133
+      },
+      "vaccinated": {
+        "n_listings": 8733,
+        "yes": 2559,
+        "no": 5342,
+        "not_sure": 832,
+        "yes_share_all": 0.293,
+        "no_share_all": 0.6117,
+        "not_sure_share": 0.0953,
+        "yes_share_known": 0.3239
+      },
+      "dewormed": {
+        "n_listings": 8733,
+        "yes": 4521,
+        "no": 3453,
+        "not_sure": 759,
+        "yes_share_all": 0.5177,
+        "no_share_all": 0.3954,
+        "not_sure_share": 0.0869,
+        "yes_share_known": 0.567
+      }
+    },
+    "kittens_lt6m": {
+      "sterilized": {
+        "n_listings": 5858,
+        "yes": 314,
+        "no": 4998,
+        "not_sure": 546,
+        "yes_share_all": 0.0536,
+        "no_share_all": 0.8532,
+        "not_sure_share": 0.0932,
+        "yes_share_known": 0.0591
+      },
+      "vaccinated": {
+        "n_listings": 5858,
+        "yes": 1060,
+        "no": 4377,
+        "not_sure": 421,
+        "yes_share_all": 0.1809,
+        "no_share_all": 0.7472,
+        "not_sure_share": 0.0719,
+        "yes_share_known": 0.195
+      },
+      "dewormed": {
+        "n_listings": 5858,
+        "yes": 2629,
+        "no": 2835,
+        "not_sure": 394,
+        "yes_share_all": 0.4488,
+        "no_share_all": 0.484,
+        "not_sure_share": 0.0673,
+        "yes_share_known": 0.4811
+      }
+    },
+    "adult_cats": {
+      "sterilized": {
+        "n_listings": 2875,
+        "yes": 1359,
+        "no": 1174,
+        "not_sure": 342,
+        "yes_share_all": 0.4727,
+        "no_share_all": 0.4083,
+        "not_sure_share": 0.119,
+        "yes_share_known": 0.5365
+      },
+      "vaccinated": {
+        "n_listings": 2875,
+        "yes": 1499,
+        "no": 965,
+        "not_sure": 411,
+        "yes_share_all": 0.5214,
+        "no_share_all": 0.3357,
+        "not_sure_share": 0.143,
+        "yes_share_known": 0.6084
+      },
+      "dewormed": {
+        "n_listings": 2875,
+        "yes": 1892,
+        "no": 618,
+        "not_sure": 365,
+        "yes_share_all": 0.6581,
+        "no_share_all": 0.215,
+        "not_sure_share": 0.127,
+        "yes_share_known": 0.7538
+      }
+    },
+    "adult_female": {
+      "sterilized": {
+        "n_listings": 1493,
+        "yes": 738,
+        "no": 574,
+        "not_sure": 181,
+        "yes_share_all": 0.4943,
+        "no_share_all": 0.3845,
+        "not_sure_share": 0.1212,
+        "yes_share_known": 0.5625
+      },
+      "vaccinated": {
+        "n_listings": 1493,
+        "yes": 798,
+        "no": 472,
+        "not_sure": 223,
+        "yes_share_all": 0.5345,
+        "no_share_all": 0.3161,
+        "not_sure_share": 0.1494,
+        "yes_share_known": 0.6283
+      },
+      "dewormed": {
+        "n_listings": 1493,
+        "yes": 990,
+        "no": 297,
+        "not_sure": 206,
+        "yes_share_all": 0.6631,
+        "no_share_all": 0.1989,
+        "not_sure_share": 0.138,
+        "yes_share_known": 0.7692
+      }
+    },
+    "adult_male": {
+      "sterilized": {
+        "n_listings": 1090,
+        "yes": 517,
+        "no": 457,
+        "not_sure": 116,
+        "yes_share_all": 0.4743,
+        "no_share_all": 0.4193,
+        "not_sure_share": 0.1064,
+        "yes_share_known": 0.5308
+      },
+      "vaccinated": {
+        "n_listings": 1090,
+        "yes": 588,
+        "no": 358,
+        "not_sure": 144,
+        "yes_share_all": 0.5394,
+        "no_share_all": 0.3284,
+        "not_sure_share": 0.1321,
+        "yes_share_known": 0.6216
+      },
+      "dewormed": {
+        "n_listings": 1090,
+        "yes": 745,
+        "no": 224,
+        "not_sure": 121,
+        "yes_share_all": 0.6835,
+        "no_share_all": 0.2055,
+        "not_sure_share": 0.111,
+        "yes_share_known": 0.7688
+      }
+    },
+    "adult_mixed": {
+      "sterilized": {
+        "n_listings": 292,
+        "yes": 104,
+        "no": 143,
+        "not_sure": 45,
+        "yes_share_all": 0.3562,
+        "no_share_all": 0.4897,
+        "not_sure_share": 0.1541,
+        "yes_share_known": 0.4211
+      },
+      "vaccinated": {
+        "n_listings": 292,
+        "yes": 113,
+        "no": 135,
+        "not_sure": 44,
+        "yes_share_all": 0.387,
+        "no_share_all": 0.4623,
+        "not_sure_share": 0.1507,
+        "yes_share_known": 0.4556
+      },
+      "dewormed": {
+        "n_listings": 292,
+        "yes": 157,
+        "no": 97,
+        "not_sure": 38,
+        "yes_share_all": 0.5377,
+        "no_share_all": 0.3322,
+        "not_sure_share": 0.1301,
+        "yes_share_known": 0.6181
+      }
+    },
+    "dogs_all": {
+      "sterilized": {
+        "n_listings": 10232,
+        "yes": 2369,
+        "no": 6412,
+        "not_sure": 1451,
+        "yes_share_all": 0.2315,
+        "no_share_all": 0.6267,
+        "not_sure_share": 0.1418,
+        "yes_share_known": 0.2698
+      },
+      "vaccinated": {
+        "n_listings": 10232,
+        "yes": 5029,
+        "no": 3680,
+        "not_sure": 1523,
+        "yes_share_all": 0.4915,
+        "no_share_all": 0.3597,
+        "not_sure_share": 0.1488,
+        "yes_share_known": 0.5774
+      },
+      "dewormed": {
+        "n_listings": 10232,
+        "yes": 6226,
+        "no": 2548,
+        "not_sure": 1458,
+        "yes_share_all": 0.6085,
+        "no_share_all": 0.249,
+        "not_sure_share": 0.1425,
+        "yes_share_known": 0.7096
+      }
+    },
+    "dogs_adult": {
+      "sterilized": {
+        "n_listings": 4064,
+        "yes": 1950,
+        "no": 1308,
+        "not_sure": 806,
+        "yes_share_all": 0.4798,
+        "no_share_all": 0.3219,
+        "not_sure_share": 0.1983,
+        "yes_share_known": 0.5985
+      },
+      "vaccinated": {
+        "n_listings": 4064,
+        "yes": 2763,
+        "no": 449,
+        "not_sure": 852,
+        "yes_share_all": 0.6799,
+        "no_share_all": 0.1105,
+        "not_sure_share": 0.2096,
+        "yes_share_known": 0.8602
+      },
+      "dewormed": {
+        "n_listings": 4064,
+        "yes": 2895,
+        "no": 354,
+        "not_sure": 815,
+        "yes_share_all": 0.7124,
+        "no_share_all": 0.0871,
+        "not_sure_share": 0.2005,
+        "yes_share_known": 0.891
+      }
+    },
+    "note": "Listing-based, self-reported by rescuers at listing time. 'Not Sure' is kept visible; yes_share_known drops it. Kitten sterilisation is low partly because many are below typical sterilisation age — do not read it as neglect."
+  },
+  "sterilization_gap": {
+    "parameters": {
+      "litters_per_year": 1.4,
+      "kittens_per_litter": 3.0,
+      "kitten_survival_to_6m": 0.25,
+      "source": "Nutter et al. 2004, free-roaming cats (stage-1 model)"
+    },
+    "adult_female_confirmed_unsterilized": {
+      "listings": 574,
+      "animals": 756,
+      "share_of_adult_female_listings": 0.3845
+    },
+    "adult_female_not_sure": {
+      "listings": 181,
+      "animals": 233
+    },
+    "counterfactual_one_year_confirmed_only": {
+      "females": 756,
+      "litters_per_year": 1058.4,
+      "kittens_born_per_year": 3175.2,
+      "kittens_surviving_to_6m_per_year": 793.8
+    },
+    "counterfactual_one_year_incl_not_sure": {
+      "females": 989,
+      "litters_per_year": 1384.6,
+      "kittens_born_per_year": 4153.8,
+      "kittens_surviving_to_6m_per_year": 1038.4
+    },
+    "excluded_unknowns": {
+      "adult_mixed_animals_sex_unknown": 1147,
+      "adult_mixed_unsterilized_animals": 568,
+      "unsterilized_female_kittens_animals": 2414,
+      "unsterilized_mixed_kitten_animals": 4069
+    },
+    "per_100_unsterilized_adult_females": {
+      "females": 100,
+      "litters_per_year": 140.0,
+      "kittens_born_per_year": 420.0,
+      "kittens_surviving_to_6m_per_year": 105.0
+    },
+    "warning": "COUNTERFACTUAL, NOT A FORECAST. These are adoption-platform listings accumulated over an unknown period (no date field), not a standing free-roaming population and not an annual flow. Listed cats are already rescued, often indoors, and many are sterilised by adopters later; Nutter's rates are for free-roaming cats. Use the per-100-females figure for narrative scale; do not claim the platform 'produces' this many kittens, and do not size the Malaysian stray population from it."
+  },
+  "states": {
+    "rows": [
+      {
+        "state": "Selangor",
+        "listings_all": 10547,
+        "share_all": 0.5561,
+        "cat_listings": 4728,
+        "share_of_cats": 0.5414,
+        "cat_animals": 7719,
+        "adult_female_listings": 795,
+        "adult_female_unsterilized": 319,
+        "adult_female_sterilized_share": 0.4893,
+        "small_sample": false
+      },
+      {
+        "state": "Kuala Lumpur",
+        "listings_all": 4917,
+        "share_all": 0.2593,
+        "cat_listings": 2715,
+        "share_of_cats": 0.3109,
+        "cat_animals": 4425,
+        "adult_female_listings": 457,
+        "adult_female_unsterilized": 158,
+        "adult_female_sterilized_share": 0.5208,
+        "small_sample": false
+      },
+      {
+        "state": "Pulau Pinang",
+        "listings_all": 1353,
+        "share_all": 0.0713,
+        "cat_listings": 460,
+        "share_of_cats": 0.0527,
+        "cat_animals": 741,
+        "adult_female_listings": 91,
+        "adult_female_unsterilized": 24,
+        "adult_female_sterilized_share": 0.6374,
+        "small_sample": false
+      },
+      {
+        "state": "Johor",
+        "listings_all": 634,
+        "share_all": 0.0334,
+        "cat_listings": 293,
+        "share_of_cats": 0.0336,
+        "cat_animals": 509,
+        "adult_female_listings": 53,
+        "adult_female_unsterilized": 23,
+        "adult_female_sterilized_share": 0.5283,
+        "small_sample": false
+      },
+      {
+        "state": "Perak",
+        "listings_all": 567,
+        "share_all": 0.0299,
+        "cat_listings": 110,
+        "share_of_cats": 0.0126,
+        "cat_animals": 201,
+        "adult_female_listings": 19,
+        "adult_female_unsterilized": 12,
+        "adult_female_sterilized_share": 0.3158,
+        "small_sample": true
+      },
+      {
+        "state": "Negeri Sembilan",
+        "listings_all": 354,
+        "share_all": 0.0187,
+        "cat_listings": 125,
+        "share_of_cats": 0.0143,
+        "cat_animals": 235,
+        "adult_female_listings": 13,
+        "adult_female_unsterilized": 6,
+        "adult_female_sterilized_share": 0.3077,
+        "small_sample": true
+      },
+      {
+        "state": "Melaka",
+        "listings_all": 210,
+        "share_all": 0.0111,
+        "cat_listings": 76,
+        "share_of_cats": 0.0087,
+        "cat_animals": 112,
+        "adult_female_listings": 24,
+        "adult_female_unsterilized": 8,
+        "adult_female_sterilized_share": 0.1667,
+        "small_sample": true
+      },
+      {
+        "state": "Kedah",
+        "listings_all": 173,
+        "share_all": 0.0091,
+        "cat_listings": 77,
+        "share_of_cats": 0.0088,
+        "cat_animals": 193,
+        "adult_female_listings": 13,
+        "adult_female_unsterilized": 6,
+        "adult_female_sterilized_share": 0.2308,
+        "small_sample": true
+      },
+      {
+        "state": "Pahang",
+        "listings_all": 102,
+        "share_all": 0.0054,
+        "cat_listings": 62,
+        "share_of_cats": 0.0071,
+        "cat_animals": 113,
+        "adult_female_listings": 9,
+        "adult_female_unsterilized": 4,
+        "adult_female_sterilized_share": 0.4444,
+        "small_sample": true
+      },
+      {
+        "state": "Sabah",
+        "listings_all": 29,
+        "share_all": 0.0015,
+        "cat_listings": 22,
+        "share_of_cats": 0.0025,
+        "cat_animals": 41,
+        "adult_female_listings": 4,
+        "adult_female_unsterilized": 3,
+        "adult_female_sterilized_share": 0.25,
+        "small_sample": true
+      },
+      {
+        "state": "Terengganu",
+        "listings_all": 29,
+        "share_all": 0.0015,
+        "cat_listings": 26,
+        "share_of_cats": 0.003,
+        "cat_animals": 32,
+        "adult_female_listings": 7,
+        "adult_female_unsterilized": 6,
+        "adult_female_sterilized_share": 0.1429,
+        "small_sample": true
+      },
+      {
+        "state": "Kelantan",
+        "listings_all": 22,
+        "share_all": 0.0012,
+        "cat_listings": 19,
+        "share_of_cats": 0.0022,
+        "cat_animals": 31,
+        "adult_female_listings": 6,
+        "adult_female_unsterilized": 5,
+        "adult_female_sterilized_share": 0.0,
+        "small_sample": true
+      },
+      {
+        "state": "Sarawak",
+        "listings_all": 18,
+        "share_all": 0.0009,
+        "cat_listings": 15,
+        "share_of_cats": 0.0017,
+        "cat_animals": 28,
+        "adult_female_listings": 2,
+        "adult_female_unsterilized": 0,
+        "adult_female_sterilized_share": 1.0,
+        "small_sample": true
+      },
+      {
+        "state": "Labuan",
+        "listings_all": 7,
+        "share_all": 0.0004,
+        "cat_listings": 2,
+        "share_of_cats": 0.0002,
+        "cat_animals": 8,
+        "adult_female_listings": 0,
+        "adult_female_unsterilized": 0,
+        "adult_female_sterilized_share": null,
+        "small_sample": true
+      },
+      {
+        "state": "Perlis",
+        "listings_all": 3,
+        "share_all": 0.0002,
+        "cat_listings": 3,
+        "share_of_cats": 0.0003,
+        "cat_animals": 3,
+        "adult_female_listings": 0,
+        "adult_female_unsterilized": 0,
+        "adult_female_sterilized_share": null,
+        "small_sample": true
+      }
+    ],
+    "selangor_plus_kuala_lumpur": {
+      "share_all_listings": 0.8154,
+      "share_cat_listings": 0.8523
+    },
+    "note": "Platform-user geography, not stray-cat geography: it shows where rescuers who list online are, which is exactly the reachable pilot market, but not where need is greatest."
+  },
+  "rescuers": {
+    "rescuers_total": 7113,
+    "rescuers_with_cats": 3737,
+    "listings_per_rescuer": {
+      "median": 1.0,
+      "mean": 2.67,
+      "p90": 4.0,
+      "p99": 26.0,
+      "max": 459
+    },
+    "share_rescuers_1_listing": 0.6785,
+    "share_rescuers_le3": 0.8777,
+    "share_rescuers_le9": 0.9653,
+    "share_listings_from_le3_rescuers": 0.4252,
+    "share_listings_from_le9_rescuers": 0.6052,
+    "rescuers_50plus": 28,
+    "share_listings_top10_rescuers": 0.1096,
+    "buckets": [
+      {
+        "listings_per_rescuer_in_dataset": "1",
+        "rescuers": 4826,
+        "share_of_rescuers": 0.6785,
+        "listings": 4826,
+        "share_of_listings": 0.2545,
+        "adult_cat_listings": 957,
+        "adult_cat_sterilized": {
+          "n_listings": 957,
+          "yes": 402,
+          "no": 416,
+          "not_sure": 139,
+          "yes_share_all": 0.4201,
+          "no_share_all": 0.4347,
+          "not_sure_share": 0.1452,
+          "yes_share_known": 0.4914
+        },
+        "adult_cat_vaccinated_yes_share": 0.5057,
+        "adult_cat_fee_zero_share": 0.8359
+      },
+      {
+        "listings_per_rescuer_in_dataset": "2-3",
+        "rescuers": 1417,
+        "share_of_rescuers": 0.1992,
+        "listings": 3238,
+        "share_of_listings": 0.1707,
+        "adult_cat_listings": 611,
+        "adult_cat_sterilized": {
+          "n_listings": 611,
+          "yes": 242,
+          "no": 290,
+          "not_sure": 79,
+          "yes_share_all": 0.3961,
+          "no_share_all": 0.4746,
+          "not_sure_share": 0.1293,
+          "yes_share_known": 0.4549
+        },
+        "adult_cat_vaccinated_yes_share": 0.4828,
+        "adult_cat_fee_zero_share": 0.7905
+      },
+      {
+        "listings_per_rescuer_in_dataset": "4-9",
+        "rescuers": 623,
+        "share_of_rescuers": 0.0876,
+        "listings": 3413,
+        "share_of_listings": 0.18,
+        "adult_cat_listings": 618,
+        "adult_cat_sterilized": {
+          "n_listings": 618,
+          "yes": 258,
+          "no": 284,
+          "not_sure": 76,
+          "yes_share_all": 0.4175,
+          "no_share_all": 0.4595,
+          "not_sure_share": 0.123,
+          "yes_share_known": 0.476
+        },
+        "adult_cat_vaccinated_yes_share": 0.4676,
+        "adult_cat_fee_zero_share": 0.8366
+      },
+      {
+        "listings_per_rescuer_in_dataset": "10-49",
+        "rescuers": 219,
+        "share_of_rescuers": 0.0308,
+        "listings": 4136,
+        "share_of_listings": 0.2181,
+        "adult_cat_listings": 498,
+        "adult_cat_sterilized": {
+          "n_listings": 498,
+          "yes": 307,
+          "no": 161,
+          "not_sure": 30,
+          "yes_share_all": 0.6165,
+          "no_share_all": 0.3233,
+          "not_sure_share": 0.0602,
+          "yes_share_known": 0.656
+        },
+        "adult_cat_vaccinated_yes_share": 0.5643,
+        "adult_cat_fee_zero_share": 0.7691
+      },
+      {
+        "listings_per_rescuer_in_dataset": "50+",
+        "rescuers": 28,
+        "share_of_rescuers": 0.0039,
+        "listings": 3352,
+        "share_of_listings": 0.1767,
+        "adult_cat_listings": 191,
+        "adult_cat_sterilized": {
+          "n_listings": 191,
+          "yes": 150,
+          "no": 23,
+          "not_sure": 18,
+          "yes_share_all": 0.7853,
+          "no_share_all": 0.1204,
+          "not_sure_share": 0.0942,
+          "yes_share_known": 0.8671
+        },
+        "adult_cat_vaccinated_yes_share": 0.7853,
+        "adult_cat_fee_zero_share": 0.6597
+      }
+    ],
+    "note": "Counts are within this dataset only — an unknown time window and a sample of the platform — so '1 listing' does not mean a one-time rescuer for life, and RescuerID does not say individual vs shelter. The long tail is still real evidence of a fragmented, mostly small-scale rescuer base, and the sterilisation gap is concentrated in the small buckets."
+  },
+  "fee_and_quantity": {
+    "cat_fee_rm": {
+      "free_share": 0.8436,
+      "median_all": 0.0,
+      "paid_listings": 1366,
+      "paid_median": 60.0,
+      "paid_p25": 50.0,
+      "paid_p75": 120.0,
+      "paid_p90": 250.0,
+      "max": 800,
+      "share_fee_ge_rm200": 0.025,
+      "share_fee_ge_rm50": 0.1197,
+      "by_group_free_share": {
+        "kittens": 0.8634,
+        "adults": 0.8031,
+        "adult_sterilized": 0.7689,
+        "adult_unsterilized": 0.8211
+      },
+      "note": "Adoption fee asked by the rescuer, NOT veterinary cost. Compare with stage-1 sterilisation price (about RM200 typical / RM50 subsidised): the fee rarely covers one sterilisation."
+    },
+    "quantity_cats": {
+      "multi_animal_listing_share": 0.281,
+      "multi_animal_listings": 2454,
+      "animals_in_multi_listings_share": 0.5637,
+      "median_quantity_multi": 3.0,
+      "kitten_multi_share": 0.3274,
+      "kitten_multi_listings": 1918,
+      "kitten_animals_in_multi_share": 0.6143,
+      "adult_multi_share": 0.1864,
+      "dogs_multi_share": 0.1845,
+      "note": "Quantity>1 with Age<6m is a proxy for whole-litter listings, not proof of one litter, and never a colony size."
+    }
+  },
+  "adoption_speed": {
+    "scope": "train cats only; 0 = fastest, 4 = slowest / not adopted in window",
+    "all_cats": {
+      "n": 6861,
+      "mean": 2.4,
+      "share_fastest_two_0_1": 0.2762,
+      "share_slowest_4": 0.2599,
+      "distribution": {
+        "0": 240,
+        "1": 1655,
+        "2": 1873,
+        "3": 1310,
+        "4": 1783
+      }
+    },
+    "by_age": {
+      "lt6m": {
+        "n": 4645,
+        "mean": 2.212,
+        "share_fastest_two_0_1": 0.3184,
+        "share_slowest_4": 0.1847,
+        "distribution": {
+          "0": 167,
+          "1": 1312,
+          "2": 1394,
+          "3": 914,
+          "4": 858
+        }
+      },
+      "6-11m": {
+        "n": 872,
+        "mean": 2.744,
+        "share_fastest_two_0_1": 0.1915,
+        "share_slowest_4": 0.3933,
+        "distribution": {
+          "0": 31,
+          "1": 136,
+          "2": 201,
+          "3": 161,
+          "4": 343
+        }
+      },
+      "12-35m": {
+        "n": 1055,
+        "mean": 2.819,
+        "share_fastest_two_0_1": 0.1886,
+        "share_slowest_4": 0.4341,
+        "distribution": {
+          "0": 38,
+          "1": 161,
+          "2": 213,
+          "3": 185,
+          "4": 458
+        }
+      },
+      "36m+": {
+        "n": 289,
+        "mean": 2.844,
+        "share_fastest_two_0_1": 0.173,
+        "share_slowest_4": 0.4291,
+        "distribution": {
+          "0": 4,
+          "1": 46,
+          "2": 65,
+          "3": 50,
+          "4": 124
+        }
+      }
+    },
+    "by_sterilized_all": {
+      "1": {
+        "n": 1258,
+        "mean": 2.839,
+        "share_fastest_two_0_1": 0.1622,
+        "share_slowest_4": 0.4149,
+        "distribution": {
+          "0": 35,
+          "1": 169,
+          "2": 282,
+          "3": 250,
+          "4": 522
+        }
+      },
+      "2": {
+        "n": 4905,
+        "mean": 2.263,
+        "share_fastest_two_0_1": 0.305,
+        "share_slowest_4": 0.2031,
+        "distribution": {
+          "0": 167,
+          "1": 1329,
+          "2": 1450,
+          "3": 963,
+          "4": 996
+        }
+      },
+      "3": {
+        "n": 698,
+        "mean": 2.564,
+        "share_fastest_two_0_1": 0.2794,
+        "share_slowest_4": 0.3797,
+        "distribution": {
+          "0": 38,
+          "1": 157,
+          "2": 141,
+          "3": 97,
+          "4": 265
+        }
+      }
+    },
+    "by_sterilized_adult": {
+      "1": {
+        "n": 1021,
+        "mean": 2.881,
+        "share_fastest_two_0_1": 0.1518,
+        "share_slowest_4": 0.4329,
+        "distribution": {
+          "0": 28,
+          "1": 127,
+          "2": 225,
+          "3": 199,
+          "4": 442
+        }
+      },
+      "2": {
+        "n": 922,
+        "mean": 2.669,
+        "share_fastest_two_0_1": 0.2267,
+        "share_slowest_4": 0.3742,
+        "distribution": {
+          "0": 31,
+          "1": 178,
+          "2": 201,
+          "3": 167,
+          "4": 345
+        }
+      },
+      "3": {
+        "n": 273,
+        "mean": 2.879,
+        "share_fastest_two_0_1": 0.1905,
+        "share_slowest_4": 0.5055,
+        "distribution": {
+          "0": 14,
+          "1": 38,
+          "2": 53,
+          "3": 30,
+          "4": 138
+        }
+      }
+    },
+    "by_sterilized_kitten": {
+      "1": {
+        "n": 237,
+        "mean": 2.654,
+        "share_fastest_two_0_1": 0.2068,
+        "share_slowest_4": 0.3376,
+        "distribution": {
+          "0": 7,
+          "1": 42,
+          "2": 57,
+          "3": 51,
+          "4": 80
+        }
+      },
+      "2": {
+        "n": 3983,
+        "mean": 2.169,
+        "share_fastest_two_0_1": 0.3231,
+        "share_slowest_4": 0.1634,
+        "distribution": {
+          "0": 136,
+          "1": 1151,
+          "2": 1249,
+          "3": 796,
+          "4": 651
+        }
+      },
+      "3": {
+        "n": 425,
+        "mean": 2.362,
+        "share_fastest_two_0_1": 0.3365,
+        "share_slowest_4": 0.2988,
+        "distribution": {
+          "0": 24,
+          "1": 119,
+          "2": 88,
+          "3": 67,
+          "4": 127
+        }
+      }
+    },
+    "adult_confounders_by_sterilized": {
+      "1": {
+        "median_age_months": 12.0,
+        "mean_age_months": 22.7,
+        "share_from_rescuers_10plus_listings": 0.2997,
+        "fee_zero_share": 0.7806
+      },
+      "2": {
+        "median_age_months": 11.0,
+        "mean_age_months": 13.5,
+        "share_from_rescuers_10plus_listings": 0.1638,
+        "fee_zero_share": 0.8134
+      },
+      "3": {
+        "median_age_months": 12.0,
+        "mean_age_months": 17.0,
+        "share_from_rescuers_10plus_listings": 0.1245,
+        "fee_zero_share": 0.8645
+      }
+    },
+    "multi_animal": {
+      "n": 1918,
+      "mean": 2.508,
+      "share_fastest_two_0_1": 0.2544,
+      "share_slowest_4": 0.2977,
+      "distribution": {
+        "0": 55,
+        "1": 433,
+        "2": 484,
+        "3": 375,
+        "4": 571
+      }
+    },
+    "single": {
+      "n": 4943,
+      "mean": 2.357,
+      "share_fastest_two_0_1": 0.2846,
+      "share_slowest_4": 0.2452,
+      "distribution": {
+        "0": 185,
+        "1": 1222,
+        "2": 1389,
+        "3": 935,
+        "4": 1212
+      }
+    },
+    "fee_free": {
+      "n": 5722,
+      "mean": 2.376,
+      "share_fastest_two_0_1": 0.2822,
+      "share_slowest_4": 0.2513,
+      "distribution": {
+        "0": 215,
+        "1": 1400,
+        "2": 1565,
+        "3": 1104,
+        "4": 1438
+      }
+    },
+    "fee_paid": {
+      "n": 1139,
+      "mean": 2.519,
+      "share_fastest_two_0_1": 0.2458,
+      "share_slowest_4": 0.3029,
+      "distribution": {
+        "0": 25,
+        "1": 255,
+        "2": 308,
+        "3": 206,
+        "4": 345
+      }
+    },
+    "dogs_all_train": {
+      "n": 8132,
+      "mean": 2.615,
+      "share_fastest_two_0_1": 0.1974,
+      "share_slowest_4": 0.2969,
+      "distribution": {
+        "0": 170,
+        "1": 1435,
+        "2": 2164,
+        "3": 1949,
+        "4": 2414
+      }
+    },
+    "warning": "Observational and confounded. Sterilised cats are NOT adopted faster here, even within adults: they are much older on average and more often come from larger rescuers, who may screen more strictly. Do not claim sterilisation speeds adoption. The robust pattern is age: kittens move, adults wait — which is an argument for preventing litters, not for promising faster adoptions."
+  },
+  "description_keywords_cats": {
+    "denominator_cat_listings_with_text": 8724,
+    "cat_listings_total": 8733,
+    "mentions": {
+      "stray": {
+        "listings": 762,
+        "share_of_cat_listings_with_text": 0.0873
+      },
+      "rescue_or_rescued": {
+        "listings": 1332,
+        "share_of_cat_listings_with_text": 0.1527
+      },
+      "abandoned": {
+        "listings": 372,
+        "share_of_cat_listings_with_text": 0.0426
+      },
+      "dumped": {
+        "listings": 139,
+        "share_of_cat_listings_with_text": 0.0159
+      },
+      "street_or_roadside": {
+        "listings": 309,
+        "share_of_cat_listings_with_text": 0.0354
+      },
+      "feral": {
+        "listings": 17,
+        "share_of_cat_listings_with_text": 0.0019
+      },
+      "tnr": {
+        "listings": 6,
+        "share_of_cat_listings_with_text": 0.0007
+      },
+      "kitten": {
+        "listings": 3467,
+        "share_of_cat_listings_with_text": 0.3974
+      },
+      "mother_mama_mom": {
+        "listings": 1098,
+        "share_of_cat_listings_with_text": 0.1259
+      },
+      "pregnant": {
+        "listings": 244,
+        "share_of_cat_listings_with_text": 0.028
+      },
+      "neuter": {
+        "listings": 985,
+        "share_of_cat_listings_with_text": 0.1129
+      },
+      "spay": {
+        "listings": 875,
+        "share_of_cat_listings_with_text": 0.1003
+      },
+      "sterilis_or_steriliz": {
+        "listings": 17,
+        "share_of_cat_listings_with_text": 0.0019
+      },
+      "castrat_or_desex": {
+        "listings": 27,
+        "share_of_cat_listings_with_text": 0.0031
+      },
+      "vaccin": {
+        "listings": 1183,
+        "share_of_cat_listings_with_text": 0.1356
+      },
+      "deworm": {
+        "listings": 800,
+        "share_of_cat_listings_with_text": 0.0917
+      },
+      "vet": {
+        "listings": 667,
+        "share_of_cat_listings_with_text": 0.0765
+      },
+      "urgent": {
+        "listings": 251,
+        "share_of_cat_listings_with_text": 0.0288
+      },
+      "malay_kucing_cat": {
+        "listings": 341,
+        "share_of_cat_listings_with_text": 0.0391
+      },
+      "malay_terbiar_abandoned": {
+        "listings": 18,
+        "share_of_cat_listings_with_text": 0.0021
+      },
+      "malay_mandul_sterilised": {
+        "listings": 33,
+        "share_of_cat_listings_with_text": 0.0038
+      },
+      "any_origin_stray_rescue_abandoned_dumped_street": {
+        "listings": 2361,
+        "share_of_cat_listings_with_text": 0.2706
+      },
+      "any_sterilisation_word": {
+        "listings": 1612,
+        "share_of_cat_listings_with_text": 0.1848
+      },
+      "mother_or_pregnant": {
+        "listings": 1237,
+        "share_of_cat_listings_with_text": 0.1418
+      }
+    },
+    "sterilisation_word_by_sterilized_field": {
+      "1": {
+        "n": 1673,
+        "mention_share": 0.3329
+      },
+      "2": {
+        "n": 6172,
+        "mention_share": 0.1628
+      },
+      "3": {
+        "n": 888,
+        "mention_share": 0.0563
+      }
+    },
+    "note": "Mention counts only; no text is reproduced. A mention is not a fact — 'not neutered yet' and 'will be spayed' both match, and rescuers who write longer English descriptions are not a random subset. Use as language/awareness evidence, never as prevalence of stray origin."
+  },
+  "cannot_support": [
+    "seasonality or kitten-season timing (no date field at all)",
+    "annual intake/listing flow or growth (unknown accumulation period)",
+    "Malaysian stray population size, density, or colony size (Quantity is a listing, not a colony)",
+    "population-model parameters: litter rate, survival, mortality, migration, carrying capacity",
+    "sterilisation cost (Fee is the adoption fee) or willingness to pay / donate",
+    "causal effect of sterilisation on adoption speed",
+    "sub-state location, colony sites, or distance to clinics (State only)",
+    "rescuer identity type (individual vs shelter) or lifetime workload",
+    "current conditions: the underlying listings are from the 2019-era dataset"
+  ]
+}

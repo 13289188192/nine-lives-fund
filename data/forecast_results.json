@@ -1,0 +1,92 @@
+{
+  "rows_cat_intakes": 69324,
+  "age_parsed_share": 1.0,
+  "months": 138,
+  "range": [
+    "2013-11",
+    "2025-04"
+  ],
+  "kittens_total": 41854,
+  "kitten_share_of_cats": 0.6091,
+  "avg_kittens_by_calendar_month": {
+    "1": 87.9,
+    "2": 64.8,
+    "3": 127.3,
+    "4": 304.5,
+    "5": 589.6,
+    "6": 550.5,
+    "7": 452.6,
+    "8": 426.5,
+    "9": 407.9,
+    "10": 355.8,
+    "11": 222.0,
+    "12": 130.1
+  },
+  "peak_month": 5,
+  "trough_month": 2,
+  "peak_to_trough_ratio": 9.09,
+  "backtest_1m_ahead": {
+    "seasonal_naive": {
+      "n": 78,
+      "MAE": 110.74,
+      "RMSE": 162.9,
+      "MAPE_%": 57.98,
+      "bias": -1.51
+    },
+    "seasonal_mean": {
+      "n": 78,
+      "MAE": 81.93,
+      "RMSE": 122.37,
+      "MAPE_%": 46.54,
+      "bias": 35.95
+    },
+    "drift_seasonal": {
+      "n": 78,
+      "MAE": 117.17,
+      "RMSE": 179.9,
+      "MAPE_%": 61.57,
+      "bias": 14.05
+    },
+    "harmonic_ridge": {
+      "n": 78,
+      "MAE": 45.95,
+      "RMSE": 65.22,
+      "MAPE_%": 26.96,
+      "bias": -10.92
+    }
+  },
+  "backtest_3m_ahead": {
+    "seasonal_naive": {
+      "n": 78,
+      "MAE": 110.74,
+      "RMSE": 162.9,
+      "MAPE_%": 57.98,
+      "bias": -1.51
+    },
+    "seasonal_mean": {
+      "n": 78,
+      "MAE": 81.93,
+      "RMSE": 122.37,
+      "MAPE_%": 46.54,
+      "bias": 35.95
+    },
+    "drift_seasonal": {
+      "n": 78,
+      "MAE": 152.64,
+      "RMSE": 234.14,
+      "MAPE_%": 73.66,
+      "bias": 26.69
+    },
+    "harmonic_ridge": {
+      "n": 78,
+      "MAE": 81.86,
+      "RMSE": 123.56,
+      "MAPE_%": 43.49,
+      "bias": -23.53
+    }
+  },
+  "backtest_period_1m": [
+    "2018-11",
+    "2025-04"
+  ]
+}
