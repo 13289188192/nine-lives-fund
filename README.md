@@ -141,7 +141,7 @@ the live Socrata aggregate.
   official rules permit publishing even these aggregates and the aggregate
   analysis script, and in what form. If the rules say otherwise, remove
   `data/competition_aggregates.json` (and adjust `04_competition_data.py`)
-  before publishing.
+  before final submission.
 - **Literature parameters** — 1.4 litters/year, 3.0 kittens/litter and 25%
   kitten survival to 6 months: Nutter et al. 2004, JAVMA 225:1399–1402
   (free-roaming cats). 15%/year adult mortality: *Animals* 2025, 15, 3576
@@ -203,7 +203,7 @@ Code in this repository is released under the [MIT Licence](LICENSE),
 **provisionally**: the competition's winner open-source requirements are
 still to be confirmed against the official rules, and the licence (and the
 copyright holder named in `LICENSE`) must be re-checked before final
-submission and before this repository is made public. The MIT Licence
+submission. The MIT Licence
 covers this project's code and text only — not the City of Austin data
 (Public Domain, as above) and not the competition starter data, which is
 not included and remains subject to the competition's rules.
