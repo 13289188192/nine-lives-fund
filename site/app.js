@@ -1,7 +1,57 @@
 "use strict";
 const M = window.NineLives;
 let colonies = JSON.parse(JSON.stringify(M.COLONIES));
-let cost = 200, selected = null, current = null;
+let cost = 200, selected = null, current = null, citySeed = null; // null = fixed demo city
+
+// Fresh synthetic city: same aggregate distributions as the demo generator
+// (demo_colonies.py) — 18 colonies; 8-45 cats; female share 0.42-0.58;
+// already-sterilised females 0 to under a third of females; carrying
+// capacity 1.15-2.4x colony size; 0-4 newcomers/year; abstract 0-100 grid.
+// Seeded PRNG so a generated city is reproducible from its shown seed.
+// Synthetic throughout: not real places, colonies or field data.
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function generateSyntheticCity(seed) {
+  const rnd = mulberry32(seed), out = [];
+  for (let i = 0; i < 18; i++) {
+    const total = 8 + Math.floor(rnd() * 38);               // 8-45 cats
+    const females = Math.max(2, Math.round(total * (0.42 + rnd() * 0.16)));
+    const already = Math.floor(rnd() * Math.max(2, Math.floor(females / 3)));
+    out.push({
+      colony_id: "SYN-" + String(i + 1).padStart(2, "0"),
+      name: "Synthetic colony " + String.fromCharCode(65 + i),
+      x: Math.round(rnd() * 1000) / 10, y: Math.round(rnd() * 1000) / 10,
+      cats_total: total, intact_females: females - already,
+      sterilised_females: already,
+      carrying_capacity: Math.round(total * (1.15 + rnd() * 1.25)),
+      immigrants_per_year: Math.round(rnd() * 40) / 10 });  // 0-4.0 /yr
+  }
+  return out;
+}
+function updateCityChrome() {
+  const cats = colonies.reduce((t, c) => t + c.cats_total, 0);
+  const intact = colonies.reduce((t, c) => t + c.intact_females, 0);
+  const generated = citySeed !== null;
+  $("mapCaption").innerHTML = `Abstract grid, <b>${generated ? "synthetic generated colonies" : "synthetic demo colonies"}</b> (${colonies.length} colonies, ${fmt(cats)} cats, ${fmt(intact)} intact females), letters A–R as in the allocation table below. Circle = colony size, green = funded by your budget, orange ring = abandonment hotspot (≥3 newcomers/yr in this ${generated ? "synthetic city" : "demo"}). Tap a colony to inspect — and edit it; the model re-solves live.`;
+  $("cityStatus").textContent = generated
+    ? `Synthetic generated city (seed ${citySeed}): 18 new colonies drawn from the same aggregate distributions as the demo — not real places or field data. Map, table, KPIs and allocation have all re-solved; generate again for another city, or reset to the demo.`
+    : "Demo city (synthetic): the fixed 18-colony set behind the headline numbers. Generate a fresh synthetic city to check the allocator is not tuned to one map.";
+  $("resetCity").disabled = !generated;
+}
+function setCity(next, seed) {
+  colonies = next; citySeed = seed; selected = null;
+  $("colony").textContent = "Select a colony…";
+  $("receipt").innerHTML = "";  // vouchers from the previous city no longer apply
+  solve();
+}
 const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("en-MY");
 const one = n => (Math.round(10 * n) / 10).toLocaleString("en-MY", {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -12,6 +62,7 @@ const curParams = () => M.params({cost_per_spay_rm: cost, maintain_coverage: $("
 const line = s => `${one(s.surviving_kittens_averted)} surviving kittens · ${fmt(s.births_averted)} births · ${fmt(s.end_population_with)} cats in 3 years · RM${fmt(s.total_cost_rm)} all-in`;
 
 function solve() {
+  updateCityChrome();
   const budget = +$("budget").value, p = curParams();
   const pu = M.params(Object.assign({}, p, {hotspot_floor: false}));
   const alloc = M.greedy(colonies, budget, p);
@@ -55,7 +106,9 @@ function solve() {
     : loss < -0.05
     ? `At this budget the floor version scores ${one(-loss)} <i>more</i> than unconstrained greedy — that is an artefact of a greedy heuristic, not free fairness, and we do not sell it as one.`
     : `No measured cost at this budget (hotspots already win their share openly, or whole cats land in the same place).`;
-  $("floorNote").innerHTML = !spays ? "" : !p.hotspot_floor
+  $("floorNote").innerHTML = !spays ? "" : p.hotspot_floor && h.colonies === 0
+    ? `<b>Hotspot floor on, but this synthetic city has no abandonment-hotspot colonies</b> (none at ≥${h.threshold_per_year} newcomers/yr), so there is nothing for the protected quarter to reserve and the optimiser runs openly.`
+    : !p.hotspot_floor
     ? `<b>Hotspot floor OFF.</b> The unconstrained optimiser gives the ${h.colonies} abandonment-hotspot colonies (≥${h.threshold_per_year} newcomers/yr) <b>RM${fmt(h.spend_rm)} (${h.share_of_budget_pct}% of this pool, ${h.spays} ${pl(h.spays, "spay")} in ${h.colonies_funded}/${h.colonies} colonies)</b>. Efficiency alone can abandon exactly the places abandonment is worst — tick the floor to protect a quarter of the pool.`
     : !h.floor_active
     ? `<b>Hotspot floor inactive at this pool size:</b> the protected quarter (RM${fmt(p.hotspot_floor_share*budget)}) cannot buy even one whole hotspot spay all-in${p.maintain_coverage ? ", maintenance included" : ""}, so nothing is held back and no money is stranded. Small pools should accumulate into a funding round rather than have their only voucher dictated.`
@@ -70,7 +123,7 @@ function solve() {
   const rows = colonies.map((c,i)=>[c,alloc[i],i]).filter(([,a])=>a>0)
     .map(([c,a,i])=>{ const m = M.maintenancePerYear(c, a, p);
       return `<tr><td>${c.name}${hot.includes(i) ? " <b>· hotspot</b>" : ""}</td><td>${a} ${pl(a, "spay")} · ${pct(M.coverage(c,a))} of females</td><td>RM${fmt(M.initialCost(c,a,p))}</td><td>${m.spays < 0.05 ? "negligible" : "~" + m.spays.toFixed(1) + " spays/yr · RM" + fmt(m.cost_rm) + "/yr"}</td></tr>`; }).join("");
-  $("alloc").innerHTML = rows ? `<div class="table-wrap"><table class="alloc"><tr><th>Funded colony (demo)</th><th>Vouchers</th><th>All-in initial cost</th><th>Maintenance need</th></tr>${rows}</table></div>` : "";
+  $("alloc").innerHTML = rows ? `<div class="table-wrap"><table class="alloc"><tr><th>Funded colony (synthetic)</th><th>Vouchers</th><th>All-in initial cost</th><th>Maintenance need</th></tr>${rows}</table></div>` : "";
   drawMap(alloc); if (selected !== null) showColony(selected, false);
 }
 function drawMap(alloc) {
@@ -111,6 +164,13 @@ function setCost(v){ cost=v;
   $("cost200").className = v===200?"":"ghost"; $("cost50").className = v===50?"":"ghost"; solve(); }
 $("cost200").addEventListener("click", ()=>setCost(200));
 $("cost50").addEventListener("click", ()=>setCost(50));
+$("genCity").addEventListener("click", () => {
+  let seed = (Math.floor(Math.random() * 0xffffffff) ^ Date.now()) >>> 0;
+  if (seed === citySeed) seed = (seed + 1) >>> 0;
+  setCity(generateSyntheticCity(seed), seed);
+});
+$("resetCity").addEventListener("click", () =>
+  setCity(JSON.parse(JSON.stringify(M.COLONIES)), null));
 $("pay").addEventListener("click", () => {
   const amt = Math.max(0, +$("amt").value || 0), p = curParams();
   const alloc = M.greedy(colonies, amt, p), b = M.summarise(colonies, alloc, p, amt);

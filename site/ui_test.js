@@ -83,4 +83,60 @@ el("amt").value = "500"; els.pay.handlers.click();
 ok("small donation: floor inactive explained", els.receipt.innerHTML.includes("did not activate"), els.receipt.innerHTML);
 el("amt").value = "50"; els.pay.handlers.click();
 ok("too-small donation pools", els.receipt.innerHTML.includes("join the pool"), els.receipt.innerHTML);
+// Story cards: labelled illustrative/synthetic, no real people, no
+// adoption-speed claim (red line).
+const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+ok("5 story cards labelled illustrative synthetic scenario",
+   (html.match(/Illustrative synthetic scenario/g) || []).length === 5 &&
+   html.includes("not real people, places, case studies or quotes") &&
+   html.includes("Left at the pasar") && html.includes("Kittens in the rain") &&
+   html.includes("The feeder's round"), "");
+ok("donor impact band: modelled, numbers match default allocation",
+   html.includes("What your money actually does") && html.includes("modelled, on this synthetic demo") &&
+   html.includes("roughly RM232 each") && html.includes("54.9 across 21") &&
+   html.includes("54.9 vs 32.8") && html.includes("estimates, not promises"), "");
+ok("no RM200-equals-one-spay overclaim (all-in cost stated)",
+   html.includes("RM200 alone does not yet cover one all-in spay") &&
+   !/RM200 (is|=) one (spay|cat)/.test(html), "");
+ok("no adoption-speed claim anywhere on page",
+   !/faster adoption|speeds? up adoption|adopt(ed)? (faster|sooner)/i.test(html), "");
+
+// Fresh synthetic city generator: seeded, same aggregate distributions as
+// demo_colonies.py, whole UI re-solves, reset restores the demo numbers.
+ok("generator deterministic per seed, differs across seeds",
+   JSON.stringify(ctx.generateSyntheticCity(12345)) === JSON.stringify(ctx.generateSyntheticCity(12345)) &&
+   JSON.stringify(ctx.generateSyntheticCity(12345)) !== JSON.stringify(ctx.generateSyntheticCity(12346)), "");
+const gen = ctx.generateSyntheticCity(999);
+ok("generated city within demo distributions (18 colonies)",
+   gen.length === 18 && gen.every(c => c.cats_total >= 8 && c.cats_total <= 45 &&
+     c.immigrants_per_year >= 0 && c.immigrants_per_year <= 4 && c.intact_females > 0 &&
+     c.intact_females + c.sterilised_females <= c.cats_total &&
+     c.carrying_capacity >= c.cats_total && c.x >= 0 && c.x <= 100 && c.y >= 0 && c.y <= 100 &&
+     c.name.startsWith("Synthetic colony")), JSON.stringify(gen[0]));
+const mapBefore = els.map.innerHTML;
+els.genCity.handlers.click();
+ok("generate: synthetic generated city labelled with seed, map+caption rebuilt",
+   /Synthetic generated city \(seed \d+\)/.test(els.cityStatus.textContent) &&
+   els.mapCaption.innerHTML.includes("synthetic generated colonies") &&
+   els.mapCaption.innerHTML.includes("18 colonies") && els.map.innerHTML !== mapBefore,
+   els.cityStatus.textContent + " | " + els.mapCaption.innerHTML);
+ok("generate: KPIs re-solved and self-consistent with optimised line",
+   els.kColonies.textContent.endsWith(" / 18") && +els.kSurv.textContent > 0 &&
+   els.optTxt.textContent.startsWith(els.kSurv.textContent + " surviving kittens") &&
+   els.alloc.innerHTML.includes("Funded colony (synthetic)"),
+   els.kSurv.textContent + " | " + els.optTxt.textContent);
+const seedStatus1 = els.cityStatus.textContent;
+els.genCity.handlers.click();
+ok("generate again: new seed, new city",
+   els.cityStatus.textContent !== seedStatus1 &&
+   /Synthetic generated city \(seed \d+\)/.test(els.cityStatus.textContent), els.cityStatus.textContent);
+els.resetCity.handlers.click();
+ok("reset restores demo city numbers 54.9 / 32.8 / 45.6, 520 cats, 228 intact",
+   els.kSurv.textContent === "54.9" && els.sprTxt.textContent.includes("32.8 surviving") &&
+   els.lgTxt.textContent.includes("45.6 surviving") &&
+   els.mapCaption.innerHTML.includes("synthetic demo colonies") &&
+   els.mapCaption.innerHTML.includes("520 cats") && els.mapCaption.innerHTML.includes("228 intact females") &&
+   els.cityStatus.textContent.startsWith("Demo city (synthetic)"),
+   els.kSurv.textContent + " | " + els.mapCaption.innerHTML);
+
 console.log(fail ? fail + " FAILURES" : "ALL UI FLOW CHECKS PASS"); process.exit(fail ? 1 : 0);

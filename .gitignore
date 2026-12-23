@@ -1,6 +1,5 @@
 # Competition raw data — NEVER commit. Entrants place their own copy here
-# locally for 04_competition_data.py; only aggregates may travel, and only
-# if the official rules permit (see README).
+# locally for 04_competition_data.py; only aggregates may travel (see README).
 data/competition/
 train.csv
 test.csv

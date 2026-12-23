@@ -32,6 +32,9 @@ otherwise skip, and released to clinics only against proof of neutering.</p>
 (years 2–3 rounds, inside this budget)</label></div>
 <div class="row"><label><input id="floor" type="checkbox" checked> <b>Protect abandonment hotspots</b>
 (25% of the pool reserved — on by default)</label></div>
+<div class="row cityrow"><button id="genCity">Generate a fresh synthetic city</button>
+<button id="resetCity" class="ghost">Reset to demo city</button></div>
+<p class="muted" id="cityStatus" aria-live="polite">Demo city (synthetic): the fixed 18-colony set behind the headline numbers.</p>
 <h3>Surviving kittens averted over 3 years <span class="muted">(primary metric; births and end population alongside)</span></h3>
 <p><b>Optimised:</b> <span id="optTxt"></span></p><div class="bar"><i id="optBar"></i></div>
 <p><b>Spread evenly:</b> <span id="sprTxt"></span></p><div class="bar grey"><i id="sprBar"></i></div>
@@ -40,10 +43,10 @@ otherwise skip, and released to clinics only against proof of neutering.</p>
 </section>
 <section class="card mapcard">
 <svg id="map" viewBox="-7 -7 114 114" role="img" aria-label="Abstract demo map of synthetic cat colonies, labelled A to R"></svg>
-<p class="muted">Abstract grid, <b>synthetic demo colonies</b> (18 colonies, 520 cats), letters A–R
-as in the allocation table below. Circle = colony size, green = funded by your budget, orange ring =
-abandonment hotspot (≥3 newcomers/yr in this demo). Tap a colony to inspect — and edit it; the model
-re-solves live.</p>
+<p class="muted" id="mapCaption">Abstract grid, <b>synthetic demo colonies</b> (18 colonies, 520 cats,
+228 intact females), letters A–R as in the allocation table below. Circle = colony size, green = funded
+by your budget, orange ring = abandonment hotspot (≥3 newcomers/yr in this demo). Tap a colony to
+inspect — and edit it; the model re-solves live.</p>
 <div id="colony" class="muted">Select a colony…</div>
 </section></div>
 <section class="card" style="margin-top:18px">
@@ -65,6 +68,66 @@ places abandonment is worst. The floor — 25% of the pool reserved for colonies
 is a stated policy choice, not a model discovery, its measured cost at your budget is shown above,
 and you can switch it off and compare. The ≥3/yr cut is calibrated to this synthetic demo only; a real
 programme must set it from registered colonies' measured inflow.</p></details>
+</section>
+
+<h2>The street behind the numbers</h2>
+<p class="lede">Five <b>illustrative, synthetic scenarios</b> — composite scenes written to explain the
+mechanism, <b>not real people, places, case studies or quotes</b>. There are no names or photos here,
+because there is nobody real to name.</p>
+<div class="stories">
+<div class="story"><span class="tag">Illustrative synthetic scenario</span>
+<h3>The feeder's round</h3>
+<p>You are the auntie who comes at the same hour every evening, a bag of kibble in one hand, counting
+ear-tips as the shutters come down along the back lane. You know which female is pregnant again, which
+newcomer appeared last week, which kitten from the last litter is still around. Feeding is the part you
+can do alone, from your own pocket. The spays are the part you cannot — and they are the only part that
+changes next season.</p></div>
+<div class="story"><span class="tag">Illustrative synthetic scenario</span>
+<h3>Left at the pasar</h3>
+<p>Before the pasar opens, someone leaves a box by the loading bay — a mother, or kittens old enough to
+scatter. The thinking is kind, in its way: there is food here, someone will feed them. Some will. But
+nobody neuters a cat that is not theirs, so the box becomes a colony, and the colony becomes next
+year's kittens. This is how an abandonment hotspot starts.</p></div>
+<div class="story"><span class="tag">Illustrative synthetic scenario</span>
+<h3>Kittens in the rain</h3>
+<p>On a rainy night you find her moving her kittens one by one, mouthful by mouthful, from a flooded
+drain to under a parked car. You can dry them, feed her, find a box. What you cannot do is be there for
+every litter, every season — and in this model only about a quarter of kittens born outside survive to
+six months. Neutering the mother before that night is the quieter kindness: the litter that never has
+to be carried through the rain.</p></div>
+<div class="story"><span class="tag">Illustrative synthetic scenario</span>
+<h3>Where newcomers keep arriving</h3>
+<p>Imagine a colony behind a row of shops where a new, unneutered cat turns up every few months —
+left behind, or wandered in. You can neuter most of the females you know and still watch coverage
+slip. That is why the allocator protects a share of the pool for abandonment hotspots, instead of
+letting efficiency alone decide they are not worth funding.</p></div>
+<div class="story"><span class="tag">Illustrative synthetic scenario</span>
+<h3>Proof before payment</h3>
+<p>Picture the end of a trapping round: a cat recovering at the clinic, an ear tip, a certificate and
+receipt uploaded against its voucher. Only then does escrow release. For you as a donor, the point is
+not a heart-warming photo — it is a checkable record that the spay you funded actually happened.
+(Payment flow simulated in this demo.)</p></div>
+</div>
+
+<section class="card" style="margin-top:18px">
+<h3>What your money actually does <span class="muted">(modelled, on this synthetic demo — estimates, not promises)</span></h3>
+<div class="impact">
+<div><b class="num">≈ RM232</b>
+<p><b>One spay, funded and verified.</b> RM200 is the clinic price; trapping the trap-shy last cats
+costs extra, so all-in a spay runs about RM225–RM346 depending on coverage. In the default RM5,000
+allocation above, 21 spays cost RM4,863 all-in — roughly RM232 each. That is why small donations pool:
+RM200 alone does not yet cover one all-in spay.</p></div>
+<div><b class="num">≈ 2–3 kittens</b>
+<p><b>Surviving kittens averted per spay, over three years</b> — the default pool's 54.9 across 21
+spays. It is an average, not a guarantee for any one cat: the first spay in an untouched colony models
+lower (about 1–2), and the effect grows as coverage builds. In plain terms: the litters that never have
+to be born in a drain in the rainy season.</p></div>
+<div><b class="num">54.9 vs 32.8</b>
+<p><b>Where the money lands matters as much as how much.</b> The same RM5,000 averts 54.9 surviving
+kittens allocated by the model, against 32.8 spread evenly — and the honest uncertainty range at this
+budget is roughly 44–59, shown with the allocator above. Every figure here is modelled on synthetic
+colonies; a real programme would report verified spays first and modelled kittens second.</p></div>
+</div>
 </section>
 
 <h2 id="donate">How the money moves (simulated)</h2>

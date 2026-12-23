@@ -32,6 +32,17 @@ partner clinics only against veterinary proof of neutering.
   cannot buy another whole spay is reported unspent. Baselines
   (spread-evenly, largest-colony-first) pay exactly the same costs. Greedy
   benefit/cost is an explainable heuristic, not a proof of optimality.
+  The clinic price is never the all-in cost: in the default RM5,000
+  allocation, 21 spays cost RM4,863 all-in (about RM232 each), so RM200
+  alone does not yet cover one all-in spay and small donations pool.
+  In production budgeting the trapping labour behind that extra should be
+  itemised, not hidden: professional rescuers in Kuala Lumpur, Penang and
+  Ipoh quote roughly **RM50 per cat** for trapping and transport to the
+  clinic, plus about RM15 transport/consumables. The RM50 subsidised tier
+  is therefore a **surgery-only** price — roughly RM115–185 all-in once
+  labour and transport are counted — and the model's trapping curve is a
+  stated assumption to be calibrated against those itemised costs and
+  rescuer logs, not a measured tariff.
 - **Abandonment-hotspot floor — policy, priced in public.** Measured on the
   synthetic demo, the unconstrained optimiser gives high-immigration
   colonies RM0 of a RM5,000 pool, because newcomers dilute coverage. So the
@@ -48,6 +59,23 @@ partner clinics only against veterinary proof of neutering.
   measurements. Full parameters, sources, sensitivity and limitations are
   on the demo's [model & data page](https://nine-lives-fund.pages.dev/model.html)
   and in the notebook.
+- **Monte Carlo, allocation re-solved every draw.** 500,000 paired draws
+  (seed 20261223) sampled eight parameters from literature/market ranges —
+  litters/year, litter size, kitten survival, adult mortality, clinic
+  price, trapping-extra cap, coverage ceiling and an immigration
+  multiplier — and re-solved the greedy allocation with the hotspot floor
+  against spread-evenly on identical costs each time. Optimised-plus-floor
+  averts a median **51.9 surviving kittens** (5–95% interval 29.0–87.4;
+  mean 54.5) versus a median 34.1 spread-evenly, winning in 100.00% of
+  paired draws and by more than 10% in 99.62%, while funding fewer spays
+  on average (23.1 versus 24.8). The median ratio is 1.47×, more
+  conservative than the 1.67× at centre parameters, and the centre value
+  54.9 sits high in the distribution — quote it with its interval. This
+  is parameter uncertainty on synthetic colonies, not a forecast of real
+  Malaysian impact: both strategies share each draw's parameters, so the
+  100% is a paired-comparison result, not a guarantee in the field, and
+  the interval width follows the chosen distributions. Uncertainty is
+  driven mainly by kitten survival and clinic price.
 
 ## Method validation on real data
 
@@ -65,11 +93,41 @@ trough; tropical Malaysia likely breeds year-round, so Austin's calendar is
 local shelter/rescuer intake logs, which we do not yet have and will not
 invent.
 
+## Trust and provenance: how money is meant to move
+
+The demo simulates this flow; production would need the partners named in
+the status note above. The design keeps three money lines separate so no
+one is paid for a claim only they can check:
+
+- **Escrow first, proof before payment.** Donations are frozen in escrow
+  against a voucher tied to one colony and one cat. The clinic is paid
+  directly, and only against a neutering certificate, ear-tip photo and
+  receipt uploaded for that voucher.
+- **Labour is paid for delivery, not promises.** The rescuer never handles
+  the surgery fee and the clinic never handles the labour fee. Trapping
+  labour (about RM50/cat, above) is tied to successful delivery and
+  release, with a final portion held for a 30-day colony recheck
+  (ear-tip count against the baseline), so abandoning a colony after
+  release has a cost.
+- **A checkable record per cat.** Each funded cat carries a timeline —
+  baseline colony photo and individual pattern record at registration,
+  trapping, surgery proof, release, recheck — and every payment points
+  at its proof. Colony locations are shown blurred to neighbourhood
+  level, baseline counts cap what a colony can claim, and clinics are
+  assigned in rotation rather than chosen by the rescuer, so collusion
+  has to survive a public ledger.
+- **Parameter provenance is tiered.** Literature values, market prices
+  and planning assumptions are labelled as such wherever they appear
+  (model page, notebook, this README); assumptions are sensitivity-tested
+  and are to be replaced by rescuer and clinic logs in a pilot, not
+  presented as measurements. Synthetic colonies and simulated payments
+  are labelled on every page of the demo.
+
 ## Repository layout
 
 | Path | What it is |
 |---|---|
-| `site/` | Static demo (pure HTML/CSS/JS, no build step): allocator, model & data page, JS port of the model, parity and UI tests |
+| `site/` | Static demo (pure HTML/CSS/JS, no build step): allocator, model & data page, JS port of the model, parity and UI tests, five labelled illustrative synthetic scenario cards and a donor-impact band, and a "Generate a fresh synthetic city" input that redraws 18 colonies under a shown seed and re-solves live (reset restores the fixed demo city) |
 | `01_fetch_data.py` | Downloads the public-domain Austin cat intakes via the Socrata API (licence read from dataset metadata and asserted) |
 | `02_forecast.py` | Monthly kitten-intake forecasting with rolling-origin backtest |
 | `03_population_allocation.py` | Population dynamics + budget allocator (surviving kittens, trapping costs, hotspot floor, sensitivity, sweep) |
@@ -137,11 +195,9 @@ the live Socrata aggregate.
   contains aggregate statistics only (the column *names* appear once in an
   encoding check; no values for any individual do). Those aggregates
   describe the rescue system's load, not a census of street cats.
-  ⚠️ **To re-check before final submission:** whether the competition's
-  official rules permit publishing even these aggregates and the aggregate
-  analysis script, and in what form. If the rules say otherwise, remove
-  `data/competition_aggregates.json` (and adjust `04_competition_data.py`)
-  before final submission.
+  Publication is limited to these aggregates and the aggregate-only
+  analysis script; raw competition records are never included here or on
+  the site.
 - **Literature parameters** — 1.4 litters/year, 3.0 kittens/litter and 25%
   kitten survival to 6 months: Nutter et al. 2004, JAVMA 225:1399–1402
   (free-roaming cats). 15%/year adult mortality: *Animals* 2025, 15, 3576
@@ -192,18 +248,14 @@ and editing text including the writeup. The entrant chose the direction and
 the primary metric and is responsible for the submission and its claims.
 Model numbers are outputs of the reproducible scripts in the notebook and
 repository; synthetic data, assumptions and illustrative cost allowances are
-labelled as such. This wording will be checked once more against the
-competition's specific AI rules before final submission.
+labelled as such.
 
 (This is the same disclosure as section 5 of the site's model & data page.)
 
 ## Licence
 
-Code in this repository is released under the [MIT Licence](LICENSE),
-**provisionally**: the competition's winner open-source requirements are
-still to be confirmed against the official rules, and the licence (and the
-copyright holder named in `LICENSE`) must be re-checked before final
-submission. The MIT Licence
+Code in this repository is released under the [MIT Licence](LICENSE).
+The MIT Licence
 covers this project's code and text only — not the City of Austin data
 (Public Domain, as above) and not the competition starter data, which is
 not included and remains subject to the competition's rules.
